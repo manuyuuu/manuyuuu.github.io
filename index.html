@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>manuyuuu.com</title>
+<meta name="claude:search" content="Portfolio personal de un desarrollador web con las webs que ha creado. Cada proyecto aparece dentro de una ventana de navegador dibujada, con su captura, qué hace, con qué está hecho y un botón para visitarlo. Fondo azul eléctrico con tipografía grande, como una portada de catálogo de webs.">
+<meta name="description" content="Manu (manuyuuu): webs que he creado, con enlace a cada una.">
+<meta name="theme-color" content="#1b2cff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2cff'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23fff'%3Em%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal website, confident and direct, few words
+   IDEA   a catalogue of browser windows: every site Manu built sits in its own drawn window, like a shelf of open tabs
+   PICTURE the featured project's window, large, with its real screenshot, address bar and a "visitar" button
+   COLOUR electric blue #1b2cff field, white panels, ink #0d0d12, one sharp lime #c6ff3d for links and focus
+   TYPE   Archivo 900 expanded for the name, Inter for text
+   LAYOUT laptop: name across the top on the blue band, featured window full width below with details beside it;
+          phone: name, window, details, then the rest of the projects in one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f9,#0b0b12);--ink:light-dark(#0d0d12,#ececf3);--muted:light-dark(#4b4b5a,#a9a9b8);--card:light-dark(#ffffff,#15151f);--line:light-dark(#dcdce6,#2a2a3a);--blue:#1b2cff;--blue-deep:light-dark(#1222d6,#0f1a9e);--lime:#c6ff3d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--blue);color:#fff;padding-bottom:clamp(120px,16vw,220px)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:clamp(32px,6vw,72px)}
+.logo{font:800 18px/1 Archivo,Arial,sans-serif;text-decoration:none;letter-spacing:-.01em}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px}
+nav a:hover{background:rgba(255,255,255,.14)}
+h1{font:900 clamp(52px,11.5vw,152px)/.92 Archivo,"Arial Black",Arial,sans-serif;font-stretch:118%;letter-spacing:-.035em;margin:0;overflow-wrap:anywhere}
+h1 span{display:block;font-stretch:100%;font-weight:800;font-size:clamp(20px,2.6vw,30px);letter-spacing:-.01em;line-height:1.2;margin-top:18px;max-width:30ch;color:#e4e7ff}
+h2{font:800 clamp(32px,4.2vw,48px)/1.05 Archivo,Arial,sans-serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h3{font:800 clamp(28px,3vw,40px)/1.05 Archivo,Arial,sans-serif;letter-spacing:-.02em;margin:0 0 12px}
+.lead{color:var(--muted);max-width:62ch;margin:0}
+.feature{margin-top:calc(-1 * clamp(110px,15vw,200px));display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+.win{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -18px rgba(10,14,80,.45);border:1px solid var(--line);display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:light-dark(#ececf2,#1d1d2a);border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px;flex:none}
+.dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.dots i:nth-child(2){background:#febc2e}
+.dots i:nth-child(3){background:#28c840}
+.url{flex:1;background:var(--card);border-radius:8px;padding:5px 12px;font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:8px}
+.url svg{flex:none}
+.shot{display:block;aspect-ratio:1200/630;background:#ffe600;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.shot:hover img{transform:scale(1.025)}
+.info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:16px}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:light-dark(#e8eaff,#1f2470);color:light-dark(#1222d6,#c9ceff)}
+.info p{margin:0}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.facts li{display:flex;gap:10px;align-items:baseline;border-top:1px solid var(--line);padding-top:8px;font-size:15px}
+.facts b{flex:none;width:6.5em;color:var(--muted);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;margin-top:auto;align-self:flex-start;transition:background .2s}
+.btn:hover{background:#0d1ad0}
+.btn svg{transition:transform .2s}
+.btn:hover svg{transform:translate(3px,-3px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px;margin-top:28px}
+.grid .win{text-decoration:none;color:inherit;transition:transform .2s}
+.grid .win:hover{transform:translateY(-4px)}
+.grid .body{padding:18px 20px 22px}
+.grid .body h4{font:800 22px/1.15 Archivo,Arial,sans-serif;margin:0 0 6px}
+.grid .body p{margin:0;color:var(--muted);font-size:15px}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:28px;color:var(--muted);display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:220px}
+.empty b{color:var(--ink);font:800 20px/1.2 Archivo,Arial,sans-serif}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start;border-top:1px solid var(--line)}
+.about p{margin:0 0 14px;max-width:60ch}
+.stack{display:flex;flex-wrap:wrap;gap:8px}
+.stack span{font-weight:600;font-size:15px;padding:8px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+footer{background:var(--blue);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:end}
+footer .big{font:900 clamp(36px,6vw,72px)/1 Archivo,Arial,sans-serif;font-stretch:118%;letter-spacing:-.03em;margin:0 0 12px}
+footer a.gh{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;background:#fff;color:#0d0d12;text-decoration:none;font-weight:600}
+footer small{color:#d3d7ff;font-size:14px}
+@media(max-width:860px){.feature,.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a{padding:10px 10px}.facts b{width:5.5em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="#">manuyuuu.com</a>
+      <nav aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+    </div>
+    <h1>manuyuuu<span>Hola, soy Manu. Hago webs. Aquí están las que he creado: entra en la que quieras.</span></h1>
+  </div>
+</header>
+
+<main>
+  <section class="band" style="padding-top:0" aria-label="Proyecto destacado">
+    <div class="wrap feature" id="destacado"></div>
+  </section>
+
+  <section class="band" id="proyectos">
+    <div class="wrap">
+      <h2>Todas mis webs</h2>
+      <p class="lead">Cada ventana lleva a una web publicada. Pulsa para abrirla.</p>
+      <div class="grid" id="lista"></div>
+    </div>
+  </section>
+
+  <section class="band" id="sobre-mi">
+    <div class="wrap about">
+      <div>
+        <h2>Sobre mí</h2>
+        <p class="lead">Desarrollador web. Me gusta hacer webs completas: la idea, el diseño, el servidor, los pagos y la publicación.</p>
+      </div>
+      <div>
+        <p>Mi proyecto principal es ¿Te crees que sabes?, una web con IA que te ayuda a pensar en vez de darte la respuesta, con modo para niños y familias, cinco idiomas y suscripción.</p>
+        <p style="color:var(--muted)">Con lo que trabajo:</p>
+        <div class="stack"><span>JavaScript</span><span>Node.js</span><span>PostgreSQL</span><span>API de Claude</span><span>Stripe</span><span>Docker</span><span>GitHub Actions</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band" id="contacto">
+  <div class="wrap">
+    <div>
+      <p class="big">¿Hablamos?</p>
+      <a class="gh" href="https://github.com/manuyuuu" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        github.com/manuyuuu
+      </a>
+    </div>
+    <small>© <span id="year">2026</span> Manu · manuyuuu.com</small>
+  </div>
+</footer>
+
+<script>
+{
+  // Para añadir una web nueva, copia un bloque y cambia los datos.
+  // "imagen" es opcional: sin ella se dibuja una portada con el color y las iniciales.
+  const proyectos = [
+    {
+      nombre: "¿Te crees que sabes?",
+      url: "https://tecreesquesabes.com",
+      imagen: "assets/tecreesquesabes.png",
+      color: "#FFE600",
+      tipo: "Web con IA",
+      resumen: "Pregunta lo que quieras. La IA no te da la respuesta: te hace las preguntas para que la encuentres tú.",
+      datos: [
+        ["Para quién", "Adultos y familias, con modo niños de 6 a 17 años"],
+        ["Idiomas", "Castellano, català, euskara, galego e English"],
+        ["Precio", "10 respuestas gratis al día, suscripción de 1 € al mes"]
+      ],
+      tecnologia: ["Node.js", "PostgreSQL", "Claude", "Stripe", "Scaleway"],
+      destacado: true
+    }
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const host = u => { try { return new URL(u).host.replace(/^www\./, ""); } catch (e) { return u; } };
+  const lock = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10V8a6 6 0 1 1 12 0v2h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1h1Zm2 0h8V8a4 4 0 1 0-8 0v2Z"/></svg>';
+  const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M7 17 17 7M8 7h9v9"/></svg>';
+  const bar = p => `<div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">${lock}${esc(host(p.url))}</span></div>`;
+  const portada = p => p.imagen
+    ? `<img src="${esc(p.imagen)}" alt="Portada de ${esc(p.nombre)}" loading="lazy">`
+    : `<svg viewBox="0 0 1200 630" width="100%" height="100%" role="img" aria-label="${esc(p.nombre)}"><rect width="1200" height="630" fill="${esc(p.color || "#1b2cff")}"/><text x="72" y="400" font-family="Archivo,Arial" font-weight="900" font-size="260" fill="#fff">${esc(p.nombre.replace(/[^\p{L}\p{N} ]/gu, "").split(" ").filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase())}</text></svg>`;
+
+  const d = proyectos.find(p => p.destacado) || proyectos[0];
+  if (d) {
+    document.getElementById("destacado").innerHTML = `
+      <a class="win" href="${esc(d.url)}" target="_blank" rel="noopener" style="text-decoration:none">${bar(d)}<span class="shot" style="background:${esc(d.color || "#fff")}">${portada(d)}</span></a>
+      <div class="info">
+        <span class="tag">${esc(d.tipo)} · destacado</span>
+        <h3>${esc(d.nombre)}</h3>
+        <p>${esc(d.resumen)}</p>
+        <ul class="facts">${(d.datos || []).map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join("")}</ul>
+        <div class="chips">${(d.tecnologia || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
+        <a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener">Visitar ${esc(host(d.url))} ${arrow}</a>
+      </div>`;
+  }
+
+  const tarjetas = proyectos.map(p => `
+    <a class="win" href="${esc(p.url)}" target="_blank" rel="noopener">${bar(p)}
+      <span class="shot" style="background:${esc(p.color || "#fff")}">${portada(p)}</span>
+      <div class="body"><h4>${esc(p.nombre)}</h4><p>${esc(p.resumen)}</p></div>
+    </a>`).join("");
+  const proxima = `<div class="empty"><b>Próxima web</b><span>Estoy trabajando en ella. Pronto aparecerá aquí.</span></div>`;
+  document.getElementById("lista").innerHTML = tarjetas + (proyectos.length < 3 ? proxima : "");
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
